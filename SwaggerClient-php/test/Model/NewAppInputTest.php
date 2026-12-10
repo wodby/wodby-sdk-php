@@ -224,6 +224,15 @@ class NewAppInputTest extends TestCase
     }
 
     /**
+     * Test attribute "secret_store_integration_id"
+     */
+    public function testPropertySecretStoreIntegrationId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "defer_initial_deployment"
      */
     public function testPropertyDeferInitialDeployment()

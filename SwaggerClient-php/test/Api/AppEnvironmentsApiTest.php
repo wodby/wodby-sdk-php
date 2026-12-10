@@ -240,6 +240,18 @@ class AppEnvironmentsApiTest extends TestCase
     }
 
     /**
+     * Test case for getAppEnvironmentSecretStore
+     *
+     * Get app environment secret store.
+     *
+     */
+    public function testGetAppEnvironmentSecretStore()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for getAppEnvironmentStackUpgradeChangelog
      *
      * Preview app environment stack upgrade.
@@ -534,6 +546,18 @@ class AppEnvironmentsApiTest extends TestCase
      *
      */
     public function testUpdateAppEnvironmentMaintenanceMode()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for updateAppEnvironmentSecretStore
+     *
+     * Update app environment secret store.
+     *
+     */
+    public function testUpdateAppEnvironmentSecretStore()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

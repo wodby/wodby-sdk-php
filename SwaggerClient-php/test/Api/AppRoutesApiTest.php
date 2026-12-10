@@ -180,6 +180,18 @@ class AppRoutesApiTest extends TestCase
     }
 
     /**
+     * Test case for listUptimeChecks
+     *
+     * List uptime checks.
+     *
+     */
+    public function testListUptimeChecks()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for replaceAppEnvironmentRouteSettings
      *
      * Replace app environment default route settings.
@@ -234,6 +246,18 @@ class AppRoutesApiTest extends TestCase
      *
      */
     public function testUpdateAppRoute()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for updateAppRouteUptimeCheck
+     *
+     * Update the uptime check of a domain.
+     *
+     */
+    public function testUpdateAppRouteUptimeCheck()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

@@ -143,6 +143,15 @@ class AppServiceEnvVarTest extends TestCase
     }
 
     /**
+     * Test attribute "secret_store_ref"
+     */
+    public function testPropertySecretStoreRef()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "runtime"
      */
     public function testPropertyRuntime()

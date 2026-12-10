@@ -17,5 +17,6 @@ Name | Type | Description | Notes
 **wodby_cloud** | **bool** |  |
 **vulnerability_scanning** | **bool** | Whether the organization&#39;s plan includes vulnerability scanning of deployed builds. |
 **preview_environments** | **bool** | Whether the organization&#39;s plan includes pull request preview environments. |
+**uptime_checks** | **bool** | Whether the organization&#39;s plan includes uptime checks of custom domains. |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

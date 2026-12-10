@@ -281,6 +281,7 @@ class ServiceIntegrationRequirement implements ModelInterface, ArrayAccess, \Jso
     public const TYPE_SMTP = 'SMTP';
     public const TYPE_APPLICATION_ACCESS = 'APPLICATION_ACCESS';
     public const TYPE_VPN = 'VPN';
+    public const TYPE_SECRET_STORE = 'SECRET_STORE';
 
     /**
      * Gets allowable values of the enum
@@ -301,6 +302,7 @@ class ServiceIntegrationRequirement implements ModelInterface, ArrayAccess, \Jso
             self::TYPE_SMTP,
             self::TYPE_APPLICATION_ACCESS,
             self::TYPE_VPN,
+            self::TYPE_SECRET_STORE,
         ];
     }
 

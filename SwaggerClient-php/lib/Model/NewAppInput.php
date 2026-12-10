@@ -73,6 +73,7 @@ class NewAppInput implements ModelInterface, ArrayAccess, \JsonSerializable
         'cluster_id' => 'int',
         'ci_integration_id' => 'int',
         'registry_integration_id' => 'int',
+        'secret_store_integration_id' => 'int',
         'defer_initial_deployment' => 'bool',
         'settings' => '\Wodby\Api\Model\AppEnvironmentSettingsInput',
         'access' => '\Wodby\Api\Model\NewAppEnvironmentAccessInput',
@@ -105,6 +106,7 @@ class NewAppInput implements ModelInterface, ArrayAccess, \JsonSerializable
         'cluster_id' => null,
         'ci_integration_id' => null,
         'registry_integration_id' => null,
+        'secret_store_integration_id' => null,
         'defer_initial_deployment' => null,
         'settings' => null,
         'access' => null,
@@ -135,6 +137,7 @@ class NewAppInput implements ModelInterface, ArrayAccess, \JsonSerializable
         'cluster_id' => true,
         'ci_integration_id' => true,
         'registry_integration_id' => true,
+        'secret_store_integration_id' => true,
         'defer_initial_deployment' => false,
         'settings' => false,
         'access' => false,
@@ -245,6 +248,7 @@ class NewAppInput implements ModelInterface, ArrayAccess, \JsonSerializable
         'cluster_id' => 'clusterId',
         'ci_integration_id' => 'ciIntegrationId',
         'registry_integration_id' => 'registryIntegrationId',
+        'secret_store_integration_id' => 'secretStoreIntegrationId',
         'defer_initial_deployment' => 'deferInitialDeployment',
         'settings' => 'settings',
         'access' => 'access',
@@ -275,6 +279,7 @@ class NewAppInput implements ModelInterface, ArrayAccess, \JsonSerializable
         'cluster_id' => 'setClusterId',
         'ci_integration_id' => 'setCiIntegrationId',
         'registry_integration_id' => 'setRegistryIntegrationId',
+        'secret_store_integration_id' => 'setSecretStoreIntegrationId',
         'defer_initial_deployment' => 'setDeferInitialDeployment',
         'settings' => 'setSettings',
         'access' => 'setAccess',
@@ -305,6 +310,7 @@ class NewAppInput implements ModelInterface, ArrayAccess, \JsonSerializable
         'cluster_id' => 'getClusterId',
         'ci_integration_id' => 'getCiIntegrationId',
         'registry_integration_id' => 'getRegistryIntegrationId',
+        'secret_store_integration_id' => 'getSecretStoreIntegrationId',
         'defer_initial_deployment' => 'getDeferInitialDeployment',
         'settings' => 'getSettings',
         'access' => 'getAccess',
@@ -422,6 +428,7 @@ class NewAppInput implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('cluster_id', $data ?? [], null);
         $this->setIfExists('ci_integration_id', $data ?? [], null);
         $this->setIfExists('registry_integration_id', $data ?? [], null);
+        $this->setIfExists('secret_store_integration_id', $data ?? [], null);
         $this->setIfExists('defer_initial_deployment', $data ?? [], false);
         $this->setIfExists('settings', $data ?? [], null);
         $this->setIfExists('access', $data ?? [], null);
@@ -978,6 +985,40 @@ class NewAppInput implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['registry_integration_id'] = $registry_integration_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets secret_store_integration_id
+     *
+     * @return int|null
+     */
+    public function getSecretStoreIntegrationId()
+    {
+        return $this->container['secret_store_integration_id'];
+    }
+
+    /**
+     * Sets secret_store_integration_id
+     *
+     * @param int|null $secret_store_integration_id Omit, use null or 0 to keep all secrets in Wodby, or use an accessible secret store integration ID. A project-owned integration must be shared with the app's project.
+     *
+     * @return self
+     */
+    public function setSecretStoreIntegrationId($secret_store_integration_id)
+    {
+        if (is_null($secret_store_integration_id)) {
+            array_push($this->openAPINullablesSetToNull, 'secret_store_integration_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('secret_store_integration_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['secret_store_integration_id'] = $secret_store_integration_id;
 
         return $this;
     }

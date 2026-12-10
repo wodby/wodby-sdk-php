@@ -59,7 +59,10 @@ class AppEnvironmentAutoStackUpgradeSettings implements ModelInterface, ArrayAcc
     protected static $openAPITypes = [
         'enabled' => 'bool',
         'upgrade_settings' => '\Wodby\Api\Model\AppEnvironmentStackUpgradeSettings',
-        'time_window' => '\Wodby\Api\Model\AutomationTimeWindow'
+        'time_window' => '\Wodby\Api\Model\AutomationTimeWindow',
+        'rollout' => '\Wodby\Api\Model\AppStackAutoUpgradeRollout',
+        'max_deferral_days' => 'int',
+        'rebuild' => 'bool'
     ];
 
     /**
@@ -72,7 +75,10 @@ class AppEnvironmentAutoStackUpgradeSettings implements ModelInterface, ArrayAcc
     protected static $openAPIFormats = [
         'enabled' => null,
         'upgrade_settings' => null,
-        'time_window' => null
+        'time_window' => null,
+        'rollout' => null,
+        'max_deferral_days' => null,
+        'rebuild' => null
     ];
 
     /**
@@ -83,7 +89,10 @@ class AppEnvironmentAutoStackUpgradeSettings implements ModelInterface, ArrayAcc
     protected static array $openAPINullables = [
         'enabled' => false,
         'upgrade_settings' => false,
-        'time_window' => false
+        'time_window' => false,
+        'rollout' => false,
+        'max_deferral_days' => false,
+        'rebuild' => false
     ];
 
     /**
@@ -174,7 +183,10 @@ class AppEnvironmentAutoStackUpgradeSettings implements ModelInterface, ArrayAcc
     protected static $attributeMap = [
         'enabled' => 'enabled',
         'upgrade_settings' => 'upgradeSettings',
-        'time_window' => 'timeWindow'
+        'time_window' => 'timeWindow',
+        'rollout' => 'rollout',
+        'max_deferral_days' => 'maxDeferralDays',
+        'rebuild' => 'rebuild'
     ];
 
     /**
@@ -185,7 +197,10 @@ class AppEnvironmentAutoStackUpgradeSettings implements ModelInterface, ArrayAcc
     protected static $setters = [
         'enabled' => 'setEnabled',
         'upgrade_settings' => 'setUpgradeSettings',
-        'time_window' => 'setTimeWindow'
+        'time_window' => 'setTimeWindow',
+        'rollout' => 'setRollout',
+        'max_deferral_days' => 'setMaxDeferralDays',
+        'rebuild' => 'setRebuild'
     ];
 
     /**
@@ -196,7 +211,10 @@ class AppEnvironmentAutoStackUpgradeSettings implements ModelInterface, ArrayAcc
     protected static $getters = [
         'enabled' => 'getEnabled',
         'upgrade_settings' => 'getUpgradeSettings',
-        'time_window' => 'getTimeWindow'
+        'time_window' => 'getTimeWindow',
+        'rollout' => 'getRollout',
+        'max_deferral_days' => 'getMaxDeferralDays',
+        'rebuild' => 'getRebuild'
     ];
 
     /**
@@ -259,6 +277,9 @@ class AppEnvironmentAutoStackUpgradeSettings implements ModelInterface, ArrayAcc
         $this->setIfExists('enabled', $data ?? [], null);
         $this->setIfExists('upgrade_settings', $data ?? [], null);
         $this->setIfExists('time_window', $data ?? [], null);
+        $this->setIfExists('rollout', $data ?? [], null);
+        $this->setIfExists('max_deferral_days', $data ?? [], null);
+        $this->setIfExists('rebuild', $data ?? [], null);
     }
 
     /**
@@ -290,6 +311,15 @@ class AppEnvironmentAutoStackUpgradeSettings implements ModelInterface, ArrayAcc
 
         if ($this->container['enabled'] === null) {
             $invalidProperties[] = "'enabled' can't be null";
+        }
+        if ($this->container['rollout'] === null) {
+            $invalidProperties[] = "'rollout' can't be null";
+        }
+        if ($this->container['max_deferral_days'] === null) {
+            $invalidProperties[] = "'max_deferral_days' can't be null";
+        }
+        if ($this->container['rebuild'] === null) {
+            $invalidProperties[] = "'rebuild' can't be null";
         }
         return $invalidProperties;
     }
@@ -383,6 +413,87 @@ class AppEnvironmentAutoStackUpgradeSettings implements ModelInterface, ArrayAcc
             throw new \InvalidArgumentException('non-nullable time_window cannot be null');
         }
         $this->container['time_window'] = $time_window;
+
+        return $this;
+    }
+
+    /**
+     * Gets rollout
+     *
+     * @return \Wodby\Api\Model\AppStackAutoUpgradeRollout
+     */
+    public function getRollout()
+    {
+        return $this->container['rollout'];
+    }
+
+    /**
+     * Sets rollout
+     *
+     * @param \Wodby\Api\Model\AppStackAutoUpgradeRollout $rollout rollout
+     *
+     * @return self
+     */
+    public function setRollout($rollout)
+    {
+        if (is_null($rollout)) {
+            throw new \InvalidArgumentException('non-nullable rollout cannot be null');
+        }
+        $this->container['rollout'] = $rollout;
+
+        return $this;
+    }
+
+    /**
+     * Gets max_deferral_days
+     *
+     * @return int
+     */
+    public function getMaxDeferralDays()
+    {
+        return $this->container['max_deferral_days'];
+    }
+
+    /**
+     * Sets max_deferral_days
+     *
+     * @param int $max_deferral_days With the next_deployment rollout, how many days changes may wait for a deployment before the upgrade window deploys them.
+     *
+     * @return self
+     */
+    public function setMaxDeferralDays($max_deferral_days)
+    {
+        if (is_null($max_deferral_days)) {
+            throw new \InvalidArgumentException('non-nullable max_deferral_days cannot be null');
+        }
+        $this->container['max_deferral_days'] = $max_deferral_days;
+
+        return $this;
+    }
+
+    /**
+     * Gets rebuild
+     *
+     * @return bool
+     */
+    public function getRebuild()
+    {
+        return $this->container['rebuild'];
+    }
+
+    /**
+     * Sets rebuild
+     *
+     * @param bool $rebuild Whether services whose build inputs changed are built before they are deployed. When false, they keep their last deployed image until their next build, unless the upgrade moved them to another runtime version.
+     *
+     * @return self
+     */
+    public function setRebuild($rebuild)
+    {
+        if (is_null($rebuild)) {
+            throw new \InvalidArgumentException('non-nullable rebuild cannot be null');
+        }
+        $this->container['rebuild'] = $rebuild;
 
         return $this;
     }

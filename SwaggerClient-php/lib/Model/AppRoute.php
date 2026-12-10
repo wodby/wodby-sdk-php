@@ -70,6 +70,7 @@ class AppRoute implements ModelInterface, ArrayAccess, \JsonSerializable
         'attachment_status' => 'string',
         'attachment_checked_at' => '\DateTime',
         'attachment_error' => 'string',
+        'uptime_check' => '\Wodby\Api\Model\AppRouteUptimeCheck',
         'disabled' => 'bool',
         'main' => 'bool',
         'primary' => 'bool',
@@ -105,6 +106,7 @@ class AppRoute implements ModelInterface, ArrayAccess, \JsonSerializable
         'attachment_status' => null,
         'attachment_checked_at' => 'date-time',
         'attachment_error' => null,
+        'uptime_check' => null,
         'disabled' => null,
         'main' => null,
         'primary' => null,
@@ -138,6 +140,7 @@ class AppRoute implements ModelInterface, ArrayAccess, \JsonSerializable
         'attachment_status' => false,
         'attachment_checked_at' => true,
         'attachment_error' => true,
+        'uptime_check' => true,
         'disabled' => false,
         'main' => false,
         'primary' => false,
@@ -251,6 +254,7 @@ class AppRoute implements ModelInterface, ArrayAccess, \JsonSerializable
         'attachment_status' => 'attachmentStatus',
         'attachment_checked_at' => 'attachmentCheckedAt',
         'attachment_error' => 'attachmentError',
+        'uptime_check' => 'uptimeCheck',
         'disabled' => 'disabled',
         'main' => 'main',
         'primary' => 'primary',
@@ -284,6 +288,7 @@ class AppRoute implements ModelInterface, ArrayAccess, \JsonSerializable
         'attachment_status' => 'setAttachmentStatus',
         'attachment_checked_at' => 'setAttachmentCheckedAt',
         'attachment_error' => 'setAttachmentError',
+        'uptime_check' => 'setUptimeCheck',
         'disabled' => 'setDisabled',
         'main' => 'setMain',
         'primary' => 'setPrimary',
@@ -317,6 +322,7 @@ class AppRoute implements ModelInterface, ArrayAccess, \JsonSerializable
         'attachment_status' => 'getAttachmentStatus',
         'attachment_checked_at' => 'getAttachmentCheckedAt',
         'attachment_error' => 'getAttachmentError',
+        'uptime_check' => 'getUptimeCheck',
         'disabled' => 'getDisabled',
         'main' => 'getMain',
         'primary' => 'getPrimary',
@@ -424,6 +430,7 @@ class AppRoute implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('attachment_status', $data ?? [], null);
         $this->setIfExists('attachment_checked_at', $data ?? [], null);
         $this->setIfExists('attachment_error', $data ?? [], null);
+        $this->setIfExists('uptime_check', $data ?? [], null);
         $this->setIfExists('disabled', $data ?? [], null);
         $this->setIfExists('main', $data ?? [], null);
         $this->setIfExists('primary', $data ?? [], null);
@@ -939,6 +946,40 @@ class AppRoute implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['attachment_error'] = $attachment_error;
+
+        return $this;
+    }
+
+    /**
+     * Gets uptime_check
+     *
+     * @return \Wodby\Api\Model\AppRouteUptimeCheck|null
+     */
+    public function getUptimeCheck()
+    {
+        return $this->container['uptime_check'];
+    }
+
+    /**
+     * Sets uptime_check
+     *
+     * @param \Wodby\Api\Model\AppRouteUptimeCheck|null $uptime_check The uptime check of this route's domain, shared by all routes of the domain. Null when the domain can't be checked, which covers routes Wodby manages, wildcard domains and routes behind App Access.
+     *
+     * @return self
+     */
+    public function setUptimeCheck($uptime_check)
+    {
+        if (is_null($uptime_check)) {
+            array_push($this->openAPINullablesSetToNull, 'uptime_check');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('uptime_check', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['uptime_check'] = $uptime_check;
 
         return $this;
     }

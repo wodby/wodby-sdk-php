@@ -332,6 +332,15 @@ class AppEnvironmentTest extends TestCase
     }
 
     /**
+     * Test attribute "stack_rollout_deadline"
+     */
+    public function testPropertyStackRolloutDeadline()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "settings"
      */
     public function testPropertySettings()

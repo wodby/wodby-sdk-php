@@ -64,6 +64,7 @@ class AppServiceEnvVar implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'string',
         'value' => 'string',
         'value_secret_id' => 'int',
+        'secret_store_ref' => '\Wodby\Api\Model\SecretStoreRef',
         'runtime' => 'bool',
         'build' => 'bool',
         'env_type' => 'string',
@@ -86,6 +87,7 @@ class AppServiceEnvVar implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => null,
         'value' => null,
         'value_secret_id' => null,
+        'secret_store_ref' => null,
         'runtime' => null,
         'build' => null,
         'env_type' => null,
@@ -106,6 +108,7 @@ class AppServiceEnvVar implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => false,
         'value' => false,
         'value_secret_id' => true,
+        'secret_store_ref' => true,
         'runtime' => false,
         'build' => false,
         'env_type' => true,
@@ -206,6 +209,7 @@ class AppServiceEnvVar implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'name',
         'value' => 'value',
         'value_secret_id' => 'valueSecretId',
+        'secret_store_ref' => 'secretStoreRef',
         'runtime' => 'runtime',
         'build' => 'build',
         'env_type' => 'envType',
@@ -226,6 +230,7 @@ class AppServiceEnvVar implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'setName',
         'value' => 'setValue',
         'value_secret_id' => 'setValueSecretId',
+        'secret_store_ref' => 'setSecretStoreRef',
         'runtime' => 'setRuntime',
         'build' => 'setBuild',
         'env_type' => 'setEnvType',
@@ -246,6 +251,7 @@ class AppServiceEnvVar implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'getName',
         'value' => 'getValue',
         'value_secret_id' => 'getValueSecretId',
+        'secret_store_ref' => 'getSecretStoreRef',
         'runtime' => 'getRuntime',
         'build' => 'getBuild',
         'env_type' => 'getEnvType',
@@ -317,6 +323,7 @@ class AppServiceEnvVar implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('value', $data ?? [], null);
         $this->setIfExists('value_secret_id', $data ?? [], null);
+        $this->setIfExists('secret_store_ref', $data ?? [], null);
         $this->setIfExists('runtime', $data ?? [], null);
         $this->setIfExists('build', $data ?? [], null);
         $this->setIfExists('env_type', $data ?? [], null);
@@ -582,6 +589,40 @@ class AppServiceEnvVar implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['value_secret_id'] = $value_secret_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets secret_store_ref
+     *
+     * @return \Wodby\Api\Model\SecretStoreRef|null
+     */
+    public function getSecretStoreRef()
+    {
+        return $this->container['secret_store_ref'];
+    }
+
+    /**
+     * Sets secret_store_ref
+     *
+     * @param \Wodby\Api\Model\SecretStoreRef|null $secret_store_ref secret_store_ref
+     *
+     * @return self
+     */
+    public function setSecretStoreRef($secret_store_ref)
+    {
+        if (is_null($secret_store_ref)) {
+            array_push($this->openAPINullablesSetToNull, 'secret_store_ref');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('secret_store_ref', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['secret_store_ref'] = $secret_store_ref;
 
         return $this;
     }

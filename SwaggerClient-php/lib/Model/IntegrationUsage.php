@@ -272,6 +272,7 @@ class IntegrationUsage implements ModelInterface, ArrayAccess, \JsonSerializable
     public const KIND_ORGANIZATION_REGISTRY = 'organization_registry';
     public const KIND_APP_ENVIRONMENT_CI = 'app_environment_ci';
     public const KIND_APP_ENVIRONMENT_REGISTRY = 'app_environment_registry';
+    public const KIND_APP_ENVIRONMENT_SECRET_STORE = 'app_environment_secret_store';
     public const KIND_BACKUP_STORAGE = 'backup_storage';
     public const KIND_APP_BUILD_CI = 'app_build_ci';
     public const KIND_APP_BUILD_REGISTRY = 'app_build_registry';
@@ -313,6 +314,7 @@ class IntegrationUsage implements ModelInterface, ArrayAccess, \JsonSerializable
             self::KIND_ORGANIZATION_REGISTRY,
             self::KIND_APP_ENVIRONMENT_CI,
             self::KIND_APP_ENVIRONMENT_REGISTRY,
+            self::KIND_APP_ENVIRONMENT_SECRET_STORE,
             self::KIND_BACKUP_STORAGE,
             self::KIND_APP_BUILD_CI,
             self::KIND_APP_BUILD_REGISTRY,

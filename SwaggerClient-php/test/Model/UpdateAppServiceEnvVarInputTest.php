@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * UpdateAppServiceEnvVarInputTest Class Doc Comment
  *
  * @category    Class
- * @description UpdateAppServiceEnvVarInput
+ * @description Pass value to give the variable its own value, or secretStoreRef to make it read from the app environment&#39;s secret store, not both.
  * @package     Wodby\Api
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
@@ -110,6 +110,15 @@ class UpdateAppServiceEnvVarInputTest extends TestCase
      * Test attribute "build"
      */
     public function testPropertyBuild()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "secret_store_ref"
+     */
+    public function testPropertySecretStoreRef()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

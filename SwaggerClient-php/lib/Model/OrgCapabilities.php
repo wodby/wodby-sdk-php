@@ -69,7 +69,8 @@ class OrgCapabilities implements ModelInterface, ArrayAccess, \JsonSerializable
         'org_sso' => 'bool',
         'wodby_cloud' => 'bool',
         'vulnerability_scanning' => 'bool',
-        'preview_environments' => 'bool'
+        'preview_environments' => 'bool',
+        'uptime_checks' => 'bool'
     ];
 
     /**
@@ -92,7 +93,8 @@ class OrgCapabilities implements ModelInterface, ArrayAccess, \JsonSerializable
         'org_sso' => null,
         'wodby_cloud' => null,
         'vulnerability_scanning' => null,
-        'preview_environments' => null
+        'preview_environments' => null,
+        'uptime_checks' => null
     ];
 
     /**
@@ -113,7 +115,8 @@ class OrgCapabilities implements ModelInterface, ArrayAccess, \JsonSerializable
         'org_sso' => false,
         'wodby_cloud' => false,
         'vulnerability_scanning' => false,
-        'preview_environments' => false
+        'preview_environments' => false,
+        'uptime_checks' => false
     ];
 
     /**
@@ -214,7 +217,8 @@ class OrgCapabilities implements ModelInterface, ArrayAccess, \JsonSerializable
         'org_sso' => 'orgSSO',
         'wodby_cloud' => 'wodbyCloud',
         'vulnerability_scanning' => 'vulnerabilityScanning',
-        'preview_environments' => 'previewEnvironments'
+        'preview_environments' => 'previewEnvironments',
+        'uptime_checks' => 'uptimeChecks'
     ];
 
     /**
@@ -235,7 +239,8 @@ class OrgCapabilities implements ModelInterface, ArrayAccess, \JsonSerializable
         'org_sso' => 'setOrgSso',
         'wodby_cloud' => 'setWodbyCloud',
         'vulnerability_scanning' => 'setVulnerabilityScanning',
-        'preview_environments' => 'setPreviewEnvironments'
+        'preview_environments' => 'setPreviewEnvironments',
+        'uptime_checks' => 'setUptimeChecks'
     ];
 
     /**
@@ -256,7 +261,8 @@ class OrgCapabilities implements ModelInterface, ArrayAccess, \JsonSerializable
         'org_sso' => 'getOrgSso',
         'wodby_cloud' => 'getWodbyCloud',
         'vulnerability_scanning' => 'getVulnerabilityScanning',
-        'preview_environments' => 'getPreviewEnvironments'
+        'preview_environments' => 'getPreviewEnvironments',
+        'uptime_checks' => 'getUptimeChecks'
     ];
 
     /**
@@ -329,6 +335,7 @@ class OrgCapabilities implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('wodby_cloud', $data ?? [], null);
         $this->setIfExists('vulnerability_scanning', $data ?? [], null);
         $this->setIfExists('preview_environments', $data ?? [], null);
+        $this->setIfExists('uptime_checks', $data ?? [], null);
     }
 
     /**
@@ -396,6 +403,9 @@ class OrgCapabilities implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['preview_environments'] === null) {
             $invalidProperties[] = "'preview_environments' can't be null";
+        }
+        if ($this->container['uptime_checks'] === null) {
+            $invalidProperties[] = "'uptime_checks' can't be null";
         }
         return $invalidProperties;
     }
@@ -759,6 +769,33 @@ class OrgCapabilities implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable preview_environments cannot be null');
         }
         $this->container['preview_environments'] = $preview_environments;
+
+        return $this;
+    }
+
+    /**
+     * Gets uptime_checks
+     *
+     * @return bool
+     */
+    public function getUptimeChecks()
+    {
+        return $this->container['uptime_checks'];
+    }
+
+    /**
+     * Sets uptime_checks
+     *
+     * @param bool $uptime_checks Whether the organization's plan includes uptime checks of custom domains.
+     *
+     * @return self
+     */
+    public function setUptimeChecks($uptime_checks)
+    {
+        if (is_null($uptime_checks)) {
+            throw new \InvalidArgumentException('non-nullable uptime_checks cannot be null');
+        }
+        $this->container['uptime_checks'] = $uptime_checks;
 
         return $this;
     }

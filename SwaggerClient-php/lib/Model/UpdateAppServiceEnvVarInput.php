@@ -35,6 +35,7 @@ use \Wodby\Api\ObjectSerializer;
  * UpdateAppServiceEnvVarInput Class Doc Comment
  *
  * @category Class
+ * @description Pass value to give the variable its own value, or secretStoreRef to make it read from the app environment&#39;s secret store, not both.
  * @package  Wodby\Api
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -60,7 +61,8 @@ class UpdateAppServiceEnvVarInput implements ModelInterface, ArrayAccess, \JsonS
         'value' => 'string',
         'secret' => 'bool',
         'runtime' => 'bool',
-        'build' => 'bool'
+        'build' => 'bool',
+        'secret_store_ref' => '\Wodby\Api\Model\SecretStoreRefInput'
     ];
 
     /**
@@ -74,7 +76,8 @@ class UpdateAppServiceEnvVarInput implements ModelInterface, ArrayAccess, \JsonS
         'value' => null,
         'secret' => null,
         'runtime' => null,
-        'build' => null
+        'build' => null,
+        'secret_store_ref' => null
     ];
 
     /**
@@ -86,7 +89,8 @@ class UpdateAppServiceEnvVarInput implements ModelInterface, ArrayAccess, \JsonS
         'value' => true,
         'secret' => false,
         'runtime' => true,
-        'build' => true
+        'build' => true,
+        'secret_store_ref' => true
     ];
 
     /**
@@ -178,7 +182,8 @@ class UpdateAppServiceEnvVarInput implements ModelInterface, ArrayAccess, \JsonS
         'value' => 'value',
         'secret' => 'secret',
         'runtime' => 'runtime',
-        'build' => 'build'
+        'build' => 'build',
+        'secret_store_ref' => 'secretStoreRef'
     ];
 
     /**
@@ -190,7 +195,8 @@ class UpdateAppServiceEnvVarInput implements ModelInterface, ArrayAccess, \JsonS
         'value' => 'setValue',
         'secret' => 'setSecret',
         'runtime' => 'setRuntime',
-        'build' => 'setBuild'
+        'build' => 'setBuild',
+        'secret_store_ref' => 'setSecretStoreRef'
     ];
 
     /**
@@ -202,7 +208,8 @@ class UpdateAppServiceEnvVarInput implements ModelInterface, ArrayAccess, \JsonS
         'value' => 'getValue',
         'secret' => 'getSecret',
         'runtime' => 'getRuntime',
-        'build' => 'getBuild'
+        'build' => 'getBuild',
+        'secret_store_ref' => 'getSecretStoreRef'
     ];
 
     /**
@@ -266,6 +273,7 @@ class UpdateAppServiceEnvVarInput implements ModelInterface, ArrayAccess, \JsonS
         $this->setIfExists('secret', $data ?? [], null);
         $this->setIfExists('runtime', $data ?? [], null);
         $this->setIfExists('build', $data ?? [], null);
+        $this->setIfExists('secret_store_ref', $data ?? [], null);
     }
 
     /**
@@ -447,6 +455,40 @@ class UpdateAppServiceEnvVarInput implements ModelInterface, ArrayAccess, \JsonS
             }
         }
         $this->container['build'] = $build;
+
+        return $this;
+    }
+
+    /**
+     * Gets secret_store_ref
+     *
+     * @return \Wodby\Api\Model\SecretStoreRefInput|null
+     */
+    public function getSecretStoreRef()
+    {
+        return $this->container['secret_store_ref'];
+    }
+
+    /**
+     * Sets secret_store_ref
+     *
+     * @param \Wodby\Api\Model\SecretStoreRefInput|null $secret_store_ref secret_store_ref
+     *
+     * @return self
+     */
+    public function setSecretStoreRef($secret_store_ref)
+    {
+        if (is_null($secret_store_ref)) {
+            array_push($this->openAPINullablesSetToNull, 'secret_store_ref');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('secret_store_ref', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['secret_store_ref'] = $secret_store_ref;
 
         return $this;
     }

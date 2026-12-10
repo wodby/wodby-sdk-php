@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * NewAppServiceEnvVarInputTest Class Doc Comment
  *
  * @category    Class
- * @description NewAppServiceEnvVarInput
+ * @description Pass either value or secretStoreRef.
  * @package     Wodby\Api
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
@@ -137,6 +137,15 @@ class NewAppServiceEnvVarInputTest extends TestCase
      * Test attribute "build"
      */
     public function testPropertyBuild()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "secret_store_ref"
+     */
+    public function testPropertySecretStoreRef()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

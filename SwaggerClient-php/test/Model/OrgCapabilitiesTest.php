@@ -195,4 +195,13 @@ class OrgCapabilitiesTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "uptime_checks"
+     */
+    public function testPropertyUptimeChecks()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

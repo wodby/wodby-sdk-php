@@ -90,6 +90,8 @@ docs/Model/AppEnvironmentMigrationOperationResult.md
 docs/Model/AppEnvironmentMigrationVolumeInput.md
 docs/Model/AppEnvironmentPermissions.md
 docs/Model/AppEnvironmentPreview.md
+docs/Model/AppEnvironmentSecretStore.md
+docs/Model/AppEnvironmentSecretStoreInput.md
 docs/Model/AppEnvironmentSettings.md
 docs/Model/AppEnvironmentSettingsInput.md
 docs/Model/AppEnvironmentStackReconciliationInput.md
@@ -115,6 +117,8 @@ docs/Model/AppRouteSettingName.md
 docs/Model/AppRouteSettingSource.md
 docs/Model/AppRouteSettingsInput.md
 docs/Model/AppRouteTLSInput.md
+docs/Model/AppRouteUptimeCheck.md
+docs/Model/AppRouteUptimeCheckInput.md
 docs/Model/AppService.md
 docs/Model/AppServiceAnnotation.md
 docs/Model/AppServiceAnnotationSource.md
@@ -161,6 +165,7 @@ docs/Model/AppServiceVolumeStorageClassState.md
 docs/Model/AppServiceWorkspaceMount.md
 docs/Model/AppSettings.md
 docs/Model/AppSettingsInput.md
+docs/Model/AppStackAutoUpgradeRollout.md
 docs/Model/AppVulnerabilityIgnore.md
 docs/Model/AppVulnerabilityIgnoreInput.md
 docs/Model/AutomationTimeWindow.md
@@ -373,6 +378,8 @@ docs/Model/ResourcesInput.md
 docs/Model/ScalabilityInput.md
 docs/Model/ScaleClusterInput.md
 docs/Model/SearchIntegrationsInput.md
+docs/Model/SecretStoreRef.md
+docs/Model/SecretStoreRefInput.md
 docs/Model/Service.md
 docs/Model/ServiceAutoBaseRevisionUpdateSettings.md
 docs/Model/ServiceAutoBaseRevisionUpdateSettingsInput.md
@@ -497,6 +504,8 @@ docs/Model/UpdateStackServiceTokenInput.md
 docs/Model/UpdateStackTokenInput.md
 docs/Model/UpdateTitleRequest.md
 docs/Model/UpgradeIntegrationProviderRevisionInput.md
+docs/Model/UptimeCheck.md
+docs/Model/UptimeCheckOverview.md
 docs/Model/User.md
 docs/Model/ValidateAppAccessHostnameInput.md
 docs/Model/ValidationResult.md
@@ -602,6 +611,8 @@ lib/Model/AppEnvironmentMigrationOperationResult.php
 lib/Model/AppEnvironmentMigrationVolumeInput.php
 lib/Model/AppEnvironmentPermissions.php
 lib/Model/AppEnvironmentPreview.php
+lib/Model/AppEnvironmentSecretStore.php
+lib/Model/AppEnvironmentSecretStoreInput.php
 lib/Model/AppEnvironmentSettings.php
 lib/Model/AppEnvironmentSettingsInput.php
 lib/Model/AppEnvironmentStackReconciliationInput.php
@@ -627,6 +638,8 @@ lib/Model/AppRouteSettingName.php
 lib/Model/AppRouteSettingSource.php
 lib/Model/AppRouteSettingsInput.php
 lib/Model/AppRouteTLSInput.php
+lib/Model/AppRouteUptimeCheck.php
+lib/Model/AppRouteUptimeCheckInput.php
 lib/Model/AppService.php
 lib/Model/AppServiceAnnotation.php
 lib/Model/AppServiceAnnotationSource.php
@@ -673,6 +686,7 @@ lib/Model/AppServiceVolumeStorageClassState.php
 lib/Model/AppServiceWorkspaceMount.php
 lib/Model/AppSettings.php
 lib/Model/AppSettingsInput.php
+lib/Model/AppStackAutoUpgradeRollout.php
 lib/Model/AppVulnerabilityIgnore.php
 lib/Model/AppVulnerabilityIgnoreInput.php
 lib/Model/AutomationTimeWindow.php
@@ -886,6 +900,8 @@ lib/Model/ResourcesInput.php
 lib/Model/ScalabilityInput.php
 lib/Model/ScaleClusterInput.php
 lib/Model/SearchIntegrationsInput.php
+lib/Model/SecretStoreRef.php
+lib/Model/SecretStoreRefInput.php
 lib/Model/Service.php
 lib/Model/ServiceAutoBaseRevisionUpdateSettings.php
 lib/Model/ServiceAutoBaseRevisionUpdateSettingsInput.php
@@ -1010,6 +1026,8 @@ lib/Model/UpdateStackServiceTokenInput.php
 lib/Model/UpdateStackTokenInput.php
 lib/Model/UpdateTitleRequest.php
 lib/Model/UpgradeIntegrationProviderRevisionInput.php
+lib/Model/UptimeCheck.php
+lib/Model/UptimeCheckOverview.php
 lib/Model/User.php
 lib/Model/ValidateAppAccessHostnameInput.php
 lib/Model/ValidationResult.php
@@ -1111,6 +1129,8 @@ test/Model/AppEnvironmentMigrationTest.php
 test/Model/AppEnvironmentMigrationVolumeInputTest.php
 test/Model/AppEnvironmentPermissionsTest.php
 test/Model/AppEnvironmentPreviewTest.php
+test/Model/AppEnvironmentSecretStoreInputTest.php
+test/Model/AppEnvironmentSecretStoreTest.php
 test/Model/AppEnvironmentSettingsInputTest.php
 test/Model/AppEnvironmentSettingsTest.php
 test/Model/AppEnvironmentStackReconciliationInputTest.php
@@ -1137,6 +1157,8 @@ test/Model/AppRouteSettingTest.php
 test/Model/AppRouteSettingsInputTest.php
 test/Model/AppRouteTLSInputTest.php
 test/Model/AppRouteTest.php
+test/Model/AppRouteUptimeCheckInputTest.php
+test/Model/AppRouteUptimeCheckTest.php
 test/Model/AppServiceAnnotationSourceTest.php
 test/Model/AppServiceAnnotationTest.php
 test/Model/AppServiceBuildArgTest.php
@@ -1183,6 +1205,7 @@ test/Model/AppServiceVolumeTest.php
 test/Model/AppServiceWorkspaceMountTest.php
 test/Model/AppSettingsInputTest.php
 test/Model/AppSettingsTest.php
+test/Model/AppStackAutoUpgradeRolloutTest.php
 test/Model/AppTest.php
 test/Model/AppVulnerabilityIgnoreInputTest.php
 test/Model/AppVulnerabilityIgnoreTest.php
@@ -1396,6 +1419,8 @@ test/Model/ResourcesInputTest.php
 test/Model/ScalabilityInputTest.php
 test/Model/ScaleClusterInputTest.php
 test/Model/SearchIntegrationsInputTest.php
+test/Model/SecretStoreRefInputTest.php
+test/Model/SecretStoreRefTest.php
 test/Model/ServiceAutoBaseRevisionUpdateSettingsInputTest.php
 test/Model/ServiceAutoBaseRevisionUpdateSettingsTest.php
 test/Model/ServiceDeploymentConfigurationInputTest.php
@@ -1520,6 +1545,8 @@ test/Model/UpdateStackServiceTokenInputTest.php
 test/Model/UpdateStackTokenInputTest.php
 test/Model/UpdateTitleRequestTest.php
 test/Model/UpgradeIntegrationProviderRevisionInputTest.php
+test/Model/UptimeCheckOverviewTest.php
+test/Model/UptimeCheckTest.php
 test/Model/UserTest.php
 test/Model/ValidateAppAccessHostnameInputTest.php
 test/Model/ValidationResultTest.php

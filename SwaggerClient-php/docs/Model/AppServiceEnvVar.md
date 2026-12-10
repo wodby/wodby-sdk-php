@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **name** | **string** |  |
 **value** | **string** |  |
 **value_secret_id** | **int** |  | [optional]
+**secret_store_ref** | [**\Wodby\Api\Model\SecretStoreRef**](SecretStoreRef.md) |  | [optional]
 **runtime** | **bool** |  |
 **build** | **bool** |  |
 **env_type** | **string** |  | [optional]

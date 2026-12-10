@@ -32,6 +32,7 @@ Name | Type | Description | Notes
 **maintenance_mode_active** | **bool** |  |
 **configuration_ready** | **bool** |  |
 **configuration_issues** | [**\Wodby\Api\Model\AppServiceConfigurationIssue[]**](AppServiceConfigurationIssue.md) |  |
+**stack_rollout_deadline** | **\DateTime** | When the upgrade window deploys stack upgrade changes that still wait under the next_deployment rollout. Absent when nothing waits. | [optional]
 **settings** | [**\Wodby\Api\Model\AppEnvironmentSettings**](AppEnvironmentSettings.md) |  | [optional]
 **preview** | [**\Wodby\Api\Model\AppEnvironmentPreview**](AppEnvironmentPreview.md) |  | [optional]
 **permissions** | [**\Wodby\Api\Model\AppEnvironmentPermissions**](AppEnvironmentPermissions.md) |  | [optional]

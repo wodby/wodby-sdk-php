@@ -85,6 +85,7 @@ class AppEnvironment implements ModelInterface, ArrayAccess, \JsonSerializable
         'maintenance_mode_active' => 'bool',
         'configuration_ready' => 'bool',
         'configuration_issues' => '\Wodby\Api\Model\AppServiceConfigurationIssue[]',
+        'stack_rollout_deadline' => '\DateTime',
         'settings' => '\Wodby\Api\Model\AppEnvironmentSettings',
         'preview' => '\Wodby\Api\Model\AppEnvironmentPreview',
         'permissions' => '\Wodby\Api\Model\AppEnvironmentPermissions',
@@ -129,6 +130,7 @@ class AppEnvironment implements ModelInterface, ArrayAccess, \JsonSerializable
         'maintenance_mode_active' => null,
         'configuration_ready' => null,
         'configuration_issues' => null,
+        'stack_rollout_deadline' => 'date-time',
         'settings' => null,
         'preview' => null,
         'permissions' => null,
@@ -171,6 +173,7 @@ class AppEnvironment implements ModelInterface, ArrayAccess, \JsonSerializable
         'maintenance_mode_active' => false,
         'configuration_ready' => false,
         'configuration_issues' => false,
+        'stack_rollout_deadline' => false,
         'settings' => false,
         'preview' => true,
         'permissions' => false,
@@ -293,6 +296,7 @@ class AppEnvironment implements ModelInterface, ArrayAccess, \JsonSerializable
         'maintenance_mode_active' => 'maintenanceModeActive',
         'configuration_ready' => 'configurationReady',
         'configuration_issues' => 'configurationIssues',
+        'stack_rollout_deadline' => 'stackRolloutDeadline',
         'settings' => 'settings',
         'preview' => 'preview',
         'permissions' => 'permissions',
@@ -335,6 +339,7 @@ class AppEnvironment implements ModelInterface, ArrayAccess, \JsonSerializable
         'maintenance_mode_active' => 'setMaintenanceModeActive',
         'configuration_ready' => 'setConfigurationReady',
         'configuration_issues' => 'setConfigurationIssues',
+        'stack_rollout_deadline' => 'setStackRolloutDeadline',
         'settings' => 'setSettings',
         'preview' => 'setPreview',
         'permissions' => 'setPermissions',
@@ -377,6 +382,7 @@ class AppEnvironment implements ModelInterface, ArrayAccess, \JsonSerializable
         'maintenance_mode_active' => 'getMaintenanceModeActive',
         'configuration_ready' => 'getConfigurationReady',
         'configuration_issues' => 'getConfigurationIssues',
+        'stack_rollout_deadline' => 'getStackRolloutDeadline',
         'settings' => 'getSettings',
         'preview' => 'getPreview',
         'permissions' => 'getPermissions',
@@ -506,6 +512,7 @@ class AppEnvironment implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('maintenance_mode_active', $data ?? [], null);
         $this->setIfExists('configuration_ready', $data ?? [], null);
         $this->setIfExists('configuration_issues', $data ?? [], null);
+        $this->setIfExists('stack_rollout_deadline', $data ?? [], null);
         $this->setIfExists('settings', $data ?? [], null);
         $this->setIfExists('preview', $data ?? [], null);
         $this->setIfExists('permissions', $data ?? [], null);
@@ -1452,6 +1459,33 @@ class AppEnvironment implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable configuration_issues cannot be null');
         }
         $this->container['configuration_issues'] = $configuration_issues;
+
+        return $this;
+    }
+
+    /**
+     * Gets stack_rollout_deadline
+     *
+     * @return \DateTime|null
+     */
+    public function getStackRolloutDeadline()
+    {
+        return $this->container['stack_rollout_deadline'];
+    }
+
+    /**
+     * Sets stack_rollout_deadline
+     *
+     * @param \DateTime|null $stack_rollout_deadline When the upgrade window deploys stack upgrade changes that still wait under the next_deployment rollout. Absent when nothing waits.
+     *
+     * @return self
+     */
+    public function setStackRolloutDeadline($stack_rollout_deadline)
+    {
+        if (is_null($stack_rollout_deadline)) {
+            throw new \InvalidArgumentException('non-nullable stack_rollout_deadline cannot be null');
+        }
+        $this->container['stack_rollout_deadline'] = $stack_rollout_deadline;
 
         return $this;
     }

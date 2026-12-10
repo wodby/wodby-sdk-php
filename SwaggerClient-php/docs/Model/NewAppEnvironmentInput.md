@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **cluster_id** | **int** |  | [optional]
 **ci_integration_id** | **int** |  | [optional]
 **registry_integration_id** | **int** |  | [optional]
+**secret_store_integration_id** | **int** |  | [optional]
 **defer_initial_deployment** | **bool** |  | [optional] [default to false]
 **settings** | [**\Wodby\Api\Model\AppEnvironmentSettingsInput**](AppEnvironmentSettingsInput.md) |  | [optional]
 **access** | [**\Wodby\Api\Model\NewAppEnvironmentAccessInput**](NewAppEnvironmentAccessInput.md) |  | [optional]

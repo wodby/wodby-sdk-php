@@ -147,7 +147,7 @@
     },
     {
       "name": "agent-chats",
-      "description": "The API key user's chats with Wodby Agent in the organization. The agent acts with that user's access, asks before every change, and is billed to the organization's AI credits. Support members can also list and read all members' chats in that organization; changes to a chat remain restricted to its owner."
+      "description": "The API key user's chats with Wodby Agent in the organization. The agent acts with that user's access, asks before every change, and is billed to the organization's AI credits. A chat is private to its owner. Support members can also read a chat whose owner lets Wodby support read their chats or sent it to support; changes to a chat remain restricted to its owner."
     },
     {
       "name": "envs",
@@ -2593,6 +2593,75 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/AppEnvironmentCICDSettings"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/app-environments/secret-store/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "get": {
+        "tags": [
+          "app-environments"
+        ],
+        "summary": "Get app environment secret store",
+        "description": "Returns the secret store integration the app environment reads its external secrets from. Integration ID 0 means it has none and Wodby keeps all of its secrets.",
+        "operationId": "getAppEnvironmentSecretStore",
+        "responses": {
+          "200": {
+            "description": "App environment secret store",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppEnvironmentSecretStore"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "app-environments"
+        ],
+        "summary": "Update app environment secret store",
+        "description": "Changes the secret store integration the app environment reads its external secrets from. Integration ID 0 removes it. The environment reads from the new store on its next deployment.",
+        "operationId": "updateAppEnvironmentSecretStore",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppEnvironmentSecretStoreInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated app environment secret store",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppEnvironmentSecretStore"
                 }
               }
             }
@@ -14935,7 +15004,7 @@
           "agent-chats"
         ],
         "summary": "List agent chats",
-        "description": "Returns the API key user's chats with Wodby Agent in the organization, the most recently active first. Support members receive all members' chats in the organization.",
+        "description": "Returns the API key user's chats with Wodby Agent in the organization, the most recently active first. Support members also receive the chats whose owners let Wodby support read them.",
         "operationId": "listAgentChats",
         "parameters": [
           {
@@ -15012,7 +15081,7 @@
           "agent-chats"
         ],
         "summary": "Get agent chat",
-        "description": "Returns a chat with its messages. A tool message with approval pending is a change that waits for approval, or, for the tool ask_user, a question that waits for an answer. Support members can read any chat in the organization; other members can read only their own.",
+        "description": "Returns a chat with its messages. A tool message with approval pending is a change that waits for approval, or, for the tool ask_user, a question that waits for an answer. Members can read only their own chats. Support members can also read a chat whose owner lets Wodby support read their chats or sent it to support.",
         "operationId": "getAgentChat",
         "parameters": [
           {
@@ -15454,6 +15523,85 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/OperationResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/uptime-checks": {
+      "get": {
+        "tags": [
+          "app-routes"
+        ],
+        "summary": "List uptime checks",
+        "description": "Returns the uptime checks of the custom domains in the app environments the caller can view, with the organization's usage of its included checks. Needs organization-wide view access, so members limited to some projects are refused.",
+        "operationId": "listUptimeChecks",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OrgId"
+          },
+          {
+            "$ref": "#/components/parameters/ProjectIds"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Uptime checks",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UptimeCheckOverview"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/app-routes/{id}/uptime-check": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "put": {
+        "tags": [
+          "app-routes"
+        ],
+        "summary": "Update the uptime check of a domain",
+        "description": "Changes the uptime check of the route's domain. A domain has one check, so this applies to all of its routes, and omitted fields keep their value. Turning a check on requires a paid plan and one of the organization's included checks. Wodby-managed routes, wildcard domains and routes behind App Access have no uptime check.",
+        "operationId": "updateAppRouteUptimeCheck",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppRouteUptimeCheckInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated app route",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppRoute"
                 }
               }
             }
@@ -17175,6 +17323,7 @@
               "organization_registry",
               "app_environment_ci",
               "app_environment_registry",
+              "app_environment_secret_store",
               "backup_storage",
               "app_build_ci",
               "app_build_registry",
@@ -18460,7 +18609,10 @@
       "AppEnvironmentAutoStackUpgradeSettings": {
         "type": "object",
         "required": [
-          "enabled"
+          "enabled",
+          "rollout",
+          "maxDeferralDays",
+          "rebuild"
         ],
         "properties": {
           "enabled": {
@@ -18471,6 +18623,17 @@
           },
           "timeWindow": {
             "$ref": "#/components/schemas/AutomationTimeWindow"
+          },
+          "rollout": {
+            "$ref": "#/components/schemas/AppStackAutoUpgradeRollout"
+          },
+          "maxDeferralDays": {
+            "type": "integer",
+            "description": "With the next_deployment rollout, how many days changes may wait for a deployment before the upgrade window deploys them."
+          },
+          "rebuild": {
+            "type": "boolean",
+            "description": "Whether services whose build inputs changed are built before they are deployed. When false, they keep their last deployed image until their next build, unless the upgrade moved them to another runtime version."
           }
         }
       },
@@ -18488,8 +18651,29 @@
           },
           "timeWindow": {
             "$ref": "#/components/schemas/AutomationTimeWindowInput"
+          },
+          "rollout": {
+            "$ref": "#/components/schemas/AppStackAutoUpgradeRollout"
+          },
+          "maxDeferralDays": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30,
+            "description": "Omitted keeps the current value, 7 by default."
+          },
+          "rebuild": {
+            "type": "boolean",
+            "description": "Omitted keeps the current choice, true by default."
           }
         }
+      },
+      "AppStackAutoUpgradeRollout": {
+        "type": "string",
+        "enum": [
+          "in_window",
+          "next_deployment"
+        ],
+        "description": "When an automatic stack upgrade deploys the app services it changes. in_window deploys them right after the upgrade. next_deployment applies the upgrade without deploying; the environment's next deployment from a build deploys the changed stateless services, and services that keep data, or anything still waiting after maxDeferralDays, are deployed in the next upgrade window or by a manual deployment. Omitted in input keeps the current rollout."
       },
       "AppEnvironmentSettings": {
         "type": "object",
@@ -18659,6 +18843,34 @@
           },
           "registryRepository": {
             "type": "string"
+          }
+        }
+      },
+      "AppEnvironmentSecretStoreInput": {
+        "type": "object",
+        "required": [
+          "secretStoreIntegrationId"
+        ],
+        "properties": {
+          "secretStoreIntegrationId": {
+            "type": "integer",
+            "description": "Secret store integration ID. Set to zero to remove the secret store."
+          }
+        }
+      },
+      "AppEnvironmentSecretStore": {
+        "type": "object",
+        "required": [
+          "appEnvironmentId",
+          "secretStoreIntegrationId"
+        ],
+        "properties": {
+          "appEnvironmentId": {
+            "type": "integer"
+          },
+          "secretStoreIntegrationId": {
+            "type": "integer",
+            "description": "Secret store integration ID, or zero when the environment has none."
           }
         }
       },
@@ -19981,7 +20193,8 @@
           "orgSSO",
           "wodbyCloud",
           "vulnerabilityScanning",
-          "previewEnvironments"
+          "previewEnvironments",
+          "uptimeChecks"
         ],
         "properties": {
           "customDomains": {
@@ -20024,6 +20237,10 @@
           "previewEnvironments": {
             "type": "boolean",
             "description": "Whether the organization's plan includes pull request preview environments."
+          },
+          "uptimeChecks": {
+            "type": "boolean",
+            "description": "Whether the organization's plan includes uptime checks of custom domains."
           }
         }
       },
@@ -21723,6 +21940,11 @@
             "items": {
               "$ref": "#/components/schemas/AppServiceConfigurationIssue"
             }
+          },
+          "stackRolloutDeadline": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the upgrade window deploys stack upgrade changes that still wait under the next_deployment rollout. Absent when nothing waits."
           },
           "settings": {
             "$ref": "#/components/schemas/AppEnvironmentSettings"
@@ -23871,6 +24093,171 @@
           }
         }
       },
+      "AppRouteUptimeCheckInput": {
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "Switching a check on needs a paid plan and one of the organization's included checks."
+          },
+          "path": {
+            "type": "string",
+            "description": "A path, optionally with a query, to request instead of the route's own path. An empty string goes back to the route's path."
+          },
+          "requireSuccess": {
+            "type": "boolean",
+            "description": "Whether only 2xx and 3xx answers count as up. Otherwise any answer below 500 does."
+          }
+        }
+      },
+      "AppRouteUptimeCheck": {
+        "type": "object",
+        "required": [
+          "enabled",
+          "state",
+          "requireSuccess"
+        ],
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "path": {
+            "type": "string",
+            "nullable": true,
+            "description": "The path, optionally with a query, requested instead of the route's own path. Null requests the route's path."
+          },
+          "requireSuccess": {
+            "type": "boolean",
+            "description": "Whether only 2xx and 3xx answers count as up. Otherwise any answer below 500 does."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "UNKNOWN",
+              "UP",
+              "DOWN",
+              "PAUSED"
+            ],
+            "description": "UNKNOWN until the domain has passed a check. PAUSED means the domain has been down for 7 days and is checked once an hour."
+          },
+          "inactiveReason": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "SWITCHED_OFF",
+              "PLAN",
+              "ENVIRONMENT_UNAVAILABLE",
+              "MAINTENANCE_MODE",
+              "ROUTES_DISABLED",
+              "NOT_RESOLVED",
+              null
+            ],
+            "description": "Why the domain isn't checked right now, null while it is. When several apply, the one most directly in the customer's hands is given."
+          },
+          "resolvedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When the domain was first seen pointing somewhere. Checks start after this."
+          },
+          "lastCheckedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "lastStatusCode": {
+            "type": "integer",
+            "nullable": true
+          },
+          "lastErrorKind": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastResponseMs": {
+            "type": "integer",
+            "nullable": true
+          },
+          "downSince": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "UptimeCheckOverview": {
+        "type": "object",
+        "required": [
+          "included",
+          "used",
+          "pricePerExtraDomain",
+          "checks"
+        ],
+        "properties": {
+          "included": {
+            "type": "integer",
+            "nullable": true,
+            "description": "How many domains the organization's checks can cover. Null means no limit."
+          },
+          "used": {
+            "type": "integer",
+            "description": "How many of the organization's checks are on, in all of its projects."
+          },
+          "pricePerExtraDomain": {
+            "type": "number",
+            "nullable": true,
+            "description": "The monthly price in USD of each check beyond the included ones. Null when the organization can't have more checks than included."
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UptimeCheck"
+            }
+          }
+        }
+      },
+      "UptimeCheck": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AppRouteUptimeCheck"
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "host",
+              "appInstanceId",
+              "routeId",
+              "incidents30d"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "host": {
+                "type": "string"
+              },
+              "appInstanceId": {
+                "type": "integer"
+              },
+              "routeId": {
+                "type": "integer",
+                "description": "The domain's route to link to, the main or primary one, otherwise the one with the shortest path."
+              },
+              "uptime30d": {
+                "type": "number",
+                "nullable": true,
+                "description": "The percentage of the last 30 days the domain answered, counted from when it first resolved. Null until it has been checked."
+              },
+              "incidents30d": {
+                "type": "integer",
+                "description": "How many outages started or continued in the last 30 days."
+              }
+            }
+          }
+        ]
+      },
       "AppRoute": {
         "type": "object",
         "required": [
@@ -23946,6 +24333,16 @@
           "attachmentError": {
             "type": "string",
             "nullable": true
+          },
+          "uptimeCheck": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AppRouteUptimeCheck"
+              }
+            ],
+            "nullable": true,
+            "description": "The uptime check of this route's domain, shared by all routes of the domain. Null when the domain can't be checked, which covers routes Wodby manages, wildcard domains and routes behind App Access."
           },
           "disabled": {
             "type": "boolean"
@@ -25047,8 +25444,10 @@
           "REQUEST_TIMEOUT",
           "BACKEND_REQUEST_TIMEOUT",
           "RATE_LIMIT_PER_IP",
-          "RATE_LIMIT_TOTAL"
-        ]
+          "RATE_LIMIT_TOTAL",
+          "ORIGIN_ACCESS"
+        ],
+        "description": "ORIGIN_ACCESS is any (default) or cloudflare. It applies to the whole domain, so every path must use the same value. cloudflare makes the domain accept HTTPS only from Cloudflare with Authenticated Origin Pulls and requires HTTPS_REDIRECT true."
       },
       "AppRouteSettingSource": {
         "type": "string",
@@ -25810,7 +26209,8 @@
               "CI",
               "SMTP",
               "APPLICATION_ACCESS",
-              "VPN"
+              "VPN",
+              "SECRET_STORE"
             ]
           },
           "labels": {
@@ -26634,6 +27034,15 @@
             "type": "integer",
             "nullable": true
           },
+          "secretStoreRef": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SecretStoreRef"
+              }
+            ],
+            "nullable": true
+          },
           "runtime": {
             "type": "boolean"
           },
@@ -26656,6 +27065,26 @@
           "createdAt": {
             "type": "string",
             "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "SecretStoreRef": {
+        "type": "object",
+        "description": "The key in the app environment's secret store an environment variable reads its value from.",
+        "required": [
+          "kind",
+          "key"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "property": {
+            "type": "string",
             "nullable": true
           }
         }
@@ -29628,9 +30057,9 @@
       },
       "NewAppServiceEnvVarInput": {
         "type": "object",
+        "description": "Pass either value or secretStoreRef.",
         "required": [
           "name",
-          "value",
           "secret"
         ],
         "properties": {
@@ -29647,7 +30076,8 @@
           },
           "value": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "nullable": true
           },
           "secret": {
             "type": "boolean"
@@ -29659,11 +30089,21 @@
           "build": {
             "type": "boolean",
             "nullable": true
+          },
+          "secretStoreRef": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SecretStoreRefInput"
+              }
+            ],
+            "nullable": true
           }
         }
       },
       "UpdateAppServiceEnvVarInput": {
         "type": "object",
+        "description": "Pass value to give the variable its own value, or secretStoreRef to make it read from the app environment's secret store, not both.",
         "required": [
           "secret"
         ],
@@ -29683,6 +30123,41 @@
           "build": {
             "type": "boolean",
             "nullable": true
+          },
+          "secretStoreRef": {
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SecretStoreRefInput"
+              }
+            ],
+            "nullable": true
+          }
+        }
+      },
+      "SecretStoreRefInput": {
+        "type": "object",
+        "description": "A key in the app environment's secret store for an environment variable to read its value from. The variable is available at runtime only.",
+        "required": [
+          "key"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "nullable": true,
+            "description": "Which secret store of the environment's integration to read, such as secrets-manager or parameter-store. Required when the integration has more than one."
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "description": "The secret, parameter or 1Password item to read."
+          },
+          "property": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 512,
+            "description": "One property of a structured value, such as a JSON field or a 1Password item field."
           }
         }
       },
@@ -30593,6 +31068,11 @@
             "nullable": true,
             "description": "Omit or use null to inherit the organization default, use 0 for the built-in registry, or use an accessible registry integration ID. A project-owned integration must be shared with the app's project."
           },
+          "secretStoreIntegrationId": {
+            "type": "integer",
+            "nullable": true,
+            "description": "Omit, use null or 0 to keep all secrets in Wodby, or use an accessible secret store integration ID. A project-owned integration must be shared with the app's project."
+          },
           "deferInitialDeployment": {
             "type": "boolean",
             "default": false,
@@ -30690,6 +31170,10 @@
             "nullable": true
           },
           "registryIntegrationId": {
+            "type": "integer",
+            "nullable": true
+          },
+          "secretStoreIntegrationId": {
             "type": "integer",
             "nullable": true
           },
@@ -32073,7 +32557,8 @@
                 "CI",
                 "SMTP",
                 "APPLICATION_ACCESS",
-                "VPN"
+                "VPN",
+                "SECRET_STORE"
               ]
             }
           },

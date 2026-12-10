@@ -105,4 +105,31 @@ class AppEnvironmentAutoStackUpgradeSettingsTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "rollout"
+     */
+    public function testPropertyRollout()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "max_deferral_days"
+     */
+    public function testPropertyMaxDeferralDays()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "rebuild"
+     */
+    public function testPropertyRebuild()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

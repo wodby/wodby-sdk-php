@@ -35,6 +35,7 @@ use \Wodby\Api\ObjectSerializer;
  * NewAppServiceEnvVarInput Class Doc Comment
  *
  * @category Class
+ * @description Pass either value or secretStoreRef.
  * @package  Wodby\Api
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -63,7 +64,8 @@ class NewAppServiceEnvVarInput implements ModelInterface, ArrayAccess, \JsonSeri
         'value' => 'string',
         'secret' => 'bool',
         'runtime' => 'bool',
-        'build' => 'bool'
+        'build' => 'bool',
+        'secret_store_ref' => '\Wodby\Api\Model\SecretStoreRefInput'
     ];
 
     /**
@@ -80,7 +82,8 @@ class NewAppServiceEnvVarInput implements ModelInterface, ArrayAccess, \JsonSeri
         'value' => null,
         'secret' => null,
         'runtime' => null,
-        'build' => null
+        'build' => null,
+        'secret_store_ref' => null
     ];
 
     /**
@@ -92,10 +95,11 @@ class NewAppServiceEnvVarInput implements ModelInterface, ArrayAccess, \JsonSeri
         'workload' => true,
         'container' => true,
         'name' => false,
-        'value' => false,
+        'value' => true,
         'secret' => false,
         'runtime' => true,
-        'build' => true
+        'build' => true,
+        'secret_store_ref' => true
     ];
 
     /**
@@ -190,7 +194,8 @@ class NewAppServiceEnvVarInput implements ModelInterface, ArrayAccess, \JsonSeri
         'value' => 'value',
         'secret' => 'secret',
         'runtime' => 'runtime',
-        'build' => 'build'
+        'build' => 'build',
+        'secret_store_ref' => 'secretStoreRef'
     ];
 
     /**
@@ -205,7 +210,8 @@ class NewAppServiceEnvVarInput implements ModelInterface, ArrayAccess, \JsonSeri
         'value' => 'setValue',
         'secret' => 'setSecret',
         'runtime' => 'setRuntime',
-        'build' => 'setBuild'
+        'build' => 'setBuild',
+        'secret_store_ref' => 'setSecretStoreRef'
     ];
 
     /**
@@ -220,7 +226,8 @@ class NewAppServiceEnvVarInput implements ModelInterface, ArrayAccess, \JsonSeri
         'value' => 'getValue',
         'secret' => 'getSecret',
         'runtime' => 'getRuntime',
-        'build' => 'getBuild'
+        'build' => 'getBuild',
+        'secret_store_ref' => 'getSecretStoreRef'
     ];
 
     /**
@@ -287,6 +294,7 @@ class NewAppServiceEnvVarInput implements ModelInterface, ArrayAccess, \JsonSeri
         $this->setIfExists('secret', $data ?? [], null);
         $this->setIfExists('runtime', $data ?? [], null);
         $this->setIfExists('build', $data ?? [], null);
+        $this->setIfExists('secret_store_ref', $data ?? [], null);
     }
 
     /**
@@ -319,10 +327,7 @@ class NewAppServiceEnvVarInput implements ModelInterface, ArrayAccess, \JsonSeri
         if ($this->container['name'] === null) {
             $invalidProperties[] = "'name' can't be null";
         }
-        if ($this->container['value'] === null) {
-            $invalidProperties[] = "'value' can't be null";
-        }
-        if ((mb_strlen($this->container['value']) < 1)) {
+        if (!is_null($this->container['value']) && (mb_strlen($this->container['value']) < 1)) {
             $invalidProperties[] = "invalid value for 'value', the character length must be bigger than or equal to 1.";
         }
 
@@ -442,7 +447,7 @@ class NewAppServiceEnvVarInput implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Gets value
      *
-     * @return string
+     * @return string|null
      */
     public function getValue()
     {
@@ -452,17 +457,24 @@ class NewAppServiceEnvVarInput implements ModelInterface, ArrayAccess, \JsonSeri
     /**
      * Sets value
      *
-     * @param string $value value
+     * @param string|null $value value
      *
      * @return self
      */
     public function setValue($value)
     {
         if (is_null($value)) {
-            throw new \InvalidArgumentException('non-nullable value cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'value');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('value', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
 
-        if ((mb_strlen($value) < 1)) {
+        if (!is_null($value) && (mb_strlen($value) < 1)) {
             throw new \InvalidArgumentException('invalid length for $value when calling NewAppServiceEnvVarInput., must be bigger than or equal to 1.');
         }
 
@@ -562,6 +574,40 @@ class NewAppServiceEnvVarInput implements ModelInterface, ArrayAccess, \JsonSeri
             }
         }
         $this->container['build'] = $build;
+
+        return $this;
+    }
+
+    /**
+     * Gets secret_store_ref
+     *
+     * @return \Wodby\Api\Model\SecretStoreRefInput|null
+     */
+    public function getSecretStoreRef()
+    {
+        return $this->container['secret_store_ref'];
+    }
+
+    /**
+     * Sets secret_store_ref
+     *
+     * @param \Wodby\Api\Model\SecretStoreRefInput|null $secret_store_ref secret_store_ref
+     *
+     * @return self
+     */
+    public function setSecretStoreRef($secret_store_ref)
+    {
+        if (is_null($secret_store_ref)) {
+            array_push($this->openAPINullablesSetToNull, 'secret_store_ref');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('secret_store_ref', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['secret_store_ref'] = $secret_store_ref;
 
         return $this;
     }

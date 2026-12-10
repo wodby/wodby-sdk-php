@@ -18,6 +18,7 @@ All URIs are relative to /v1, except if the operation defines another base path.
 | [**getAppEnvironmentByName()**](AppEnvironmentsApi.md#getAppEnvironmentByName) | **GET** /app-environments/by-name/{appName}/{environmentName} | Get app environment by name |
 | [**getAppEnvironmentCICDSettings()**](AppEnvironmentsApi.md#getAppEnvironmentCICDSettings) | **GET** /app-environments/cicd-settings/{id} | Get app environment CI/CD settings |
 | [**getAppEnvironmentMigration()**](AppEnvironmentsApi.md#getAppEnvironmentMigration) | **GET** /app-environment-migrations/{id} | Get app environment migration |
+| [**getAppEnvironmentSecretStore()**](AppEnvironmentsApi.md#getAppEnvironmentSecretStore) | **GET** /app-environments/secret-store/{id} | Get app environment secret store |
 | [**getAppEnvironmentStackUpgradeChangelog()**](AppEnvironmentsApi.md#getAppEnvironmentStackUpgradeChangelog) | **GET** /app-environment-stack-upgrade-changelogs/{id} | Preview app environment stack upgrade |
 | [**getWorkspaceConnection()**](AppEnvironmentsApi.md#getWorkspaceConnection) | **GET** /workspaces/{id}/connection | Get workspace SSH connection |
 | [**getWorkspaceGitDiff()**](AppEnvironmentsApi.md#getWorkspaceGitDiff) | **GET** /workspaces/{id}/git-diff | Get workspace file diff |
@@ -43,6 +44,7 @@ All URIs are relative to /v1, except if the operation defines another base path.
 | [**updateAppEnvironment()**](AppEnvironmentsApi.md#updateAppEnvironment) | **PUT** /app-environments/{id} | Update app environment |
 | [**updateAppEnvironmentCICDSettings()**](AppEnvironmentsApi.md#updateAppEnvironmentCICDSettings) | **PUT** /app-environments/cicd-settings/{id} | Update app environment CI/CD settings |
 | [**updateAppEnvironmentMaintenanceMode()**](AppEnvironmentsApi.md#updateAppEnvironmentMaintenanceMode) | **PUT** /app-environments/{id}/actions/maintenance-mode | Update app environment maintenance mode |
+| [**updateAppEnvironmentSecretStore()**](AppEnvironmentsApi.md#updateAppEnvironmentSecretStore) | **PUT** /app-environments/secret-store/{id} | Update app environment secret store |
 | [**updateAppEnvironmentSettings()**](AppEnvironmentsApi.md#updateAppEnvironmentSettings) | **PUT** /app-environments/settings/{id} | Update app environment settings |
 | [**upgradeAppEnvironmentStack()**](AppEnvironmentsApi.md#upgradeAppEnvironmentStack) | **POST** /app-environments/{id}/actions/upgrade-stack | Upgrade app environment stack |
 | [**workspaceEligibility()**](AppEnvironmentsApi.md#workspaceEligibility) | **POST** /workspace-eligibility | Check workspace service eligibility |
@@ -910,6 +912,68 @@ try {
 ### Return type
 
 [**\Wodby\Api\Model\AppEnvironmentMigration**](../Model/AppEnvironmentMigration.md)
+
+### Authorization
+
+[apiKeyHeader](../../README.md#apiKeyHeader)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`, `application/problem+json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getAppEnvironmentSecretStore()`
+
+```php
+getAppEnvironmentSecretStore($id): \Wodby\Api\Model\AppEnvironmentSecretStore
+```
+
+Get app environment secret store
+
+Returns the secret store integration the app environment reads its external secrets from. Integration ID 0 means it has none and Wodby keeps all of its secrets.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: apiKeyHeader
+$config = Wodby\Api\Configuration::getDefaultConfiguration()->setApiKey('X-API-KEY', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = Wodby\Api\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-KEY', 'Bearer');
+
+
+$apiInstance = new Wodby\Api\Api\AppEnvironmentsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 56; // int
+
+try {
+    $result = $apiInstance->getAppEnvironmentSecretStore($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AppEnvironmentsApi->getAppEnvironmentSecretStore: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **int**|  | |
+
+### Return type
+
+[**\Wodby\Api\Model\AppEnvironmentSecretStore**](../Model/AppEnvironmentSecretStore.md)
 
 ### Authorization
 
@@ -2498,6 +2562,70 @@ try {
 ### Return type
 
 [**\Wodby\Api\Model\OperationResult**](../Model/OperationResult.md)
+
+### Authorization
+
+[apiKeyHeader](../../README.md#apiKeyHeader)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`, `application/problem+json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `updateAppEnvironmentSecretStore()`
+
+```php
+updateAppEnvironmentSecretStore($id, $app_environment_secret_store_input): \Wodby\Api\Model\AppEnvironmentSecretStore
+```
+
+Update app environment secret store
+
+Changes the secret store integration the app environment reads its external secrets from. Integration ID 0 removes it. The environment reads from the new store on its next deployment.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: apiKeyHeader
+$config = Wodby\Api\Configuration::getDefaultConfiguration()->setApiKey('X-API-KEY', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = Wodby\Api\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-KEY', 'Bearer');
+
+
+$apiInstance = new Wodby\Api\Api\AppEnvironmentsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 56; // int
+$app_environment_secret_store_input = new \Wodby\Api\Model\AppEnvironmentSecretStoreInput(); // \Wodby\Api\Model\AppEnvironmentSecretStoreInput
+
+try {
+    $result = $apiInstance->updateAppEnvironmentSecretStore($id, $app_environment_secret_store_input);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AppEnvironmentsApi->updateAppEnvironmentSecretStore: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **int**|  | |
+| **app_environment_secret_store_input** | [**\Wodby\Api\Model\AppEnvironmentSecretStoreInput**](../Model/AppEnvironmentSecretStoreInput.md)|  | |
+
+### Return type
+
+[**\Wodby\Api\Model\AppEnvironmentSecretStore**](../Model/AppEnvironmentSecretStore.md)
 
 ### Authorization
 

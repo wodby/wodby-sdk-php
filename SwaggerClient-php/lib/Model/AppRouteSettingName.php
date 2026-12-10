@@ -33,6 +33,7 @@ use \Wodby\Api\ObjectSerializer;
  * AppRouteSettingName Class Doc Comment
  *
  * @category Class
+ * @description ORIGIN_ACCESS is any (default) or cloudflare. It applies to the whole domain, so every path must use the same value. cloudflare makes the domain accept HTTPS only from Cloudflare with Authenticated Origin Pulls and requires HTTPS_REDIRECT true.
  * @package  Wodby\Api
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -62,6 +63,8 @@ class AppRouteSettingName
 
     public const RATE_LIMIT_TOTAL = 'RATE_LIMIT_TOTAL';
 
+    public const ORIGIN_ACCESS = 'ORIGIN_ACCESS';
+
     /**
      * Gets allowable values of the enum
      * @return string[]
@@ -78,7 +81,8 @@ class AppRouteSettingName
             self::REQUEST_TIMEOUT,
             self::BACKEND_REQUEST_TIMEOUT,
             self::RATE_LIMIT_PER_IP,
-            self::RATE_LIMIT_TOTAL
+            self::RATE_LIMIT_TOTAL,
+            self::ORIGIN_ACCESS
         ];
     }
 }

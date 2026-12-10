@@ -59,7 +59,10 @@ class AppEnvironmentAutoStackUpgradeSettingsInput implements ModelInterface, Arr
     protected static $openAPITypes = [
         'enabled' => 'bool',
         'upgrade_settings' => '\Wodby\Api\Model\AppEnvironmentStackUpgradeSettingsInput',
-        'time_window' => '\Wodby\Api\Model\AutomationTimeWindowInput'
+        'time_window' => '\Wodby\Api\Model\AutomationTimeWindowInput',
+        'rollout' => '\Wodby\Api\Model\AppStackAutoUpgradeRollout',
+        'max_deferral_days' => 'int',
+        'rebuild' => 'bool'
     ];
 
     /**
@@ -72,7 +75,10 @@ class AppEnvironmentAutoStackUpgradeSettingsInput implements ModelInterface, Arr
     protected static $openAPIFormats = [
         'enabled' => null,
         'upgrade_settings' => null,
-        'time_window' => null
+        'time_window' => null,
+        'rollout' => null,
+        'max_deferral_days' => null,
+        'rebuild' => null
     ];
 
     /**
@@ -83,7 +89,10 @@ class AppEnvironmentAutoStackUpgradeSettingsInput implements ModelInterface, Arr
     protected static array $openAPINullables = [
         'enabled' => false,
         'upgrade_settings' => false,
-        'time_window' => false
+        'time_window' => false,
+        'rollout' => false,
+        'max_deferral_days' => false,
+        'rebuild' => false
     ];
 
     /**
@@ -174,7 +183,10 @@ class AppEnvironmentAutoStackUpgradeSettingsInput implements ModelInterface, Arr
     protected static $attributeMap = [
         'enabled' => 'enabled',
         'upgrade_settings' => 'upgradeSettings',
-        'time_window' => 'timeWindow'
+        'time_window' => 'timeWindow',
+        'rollout' => 'rollout',
+        'max_deferral_days' => 'maxDeferralDays',
+        'rebuild' => 'rebuild'
     ];
 
     /**
@@ -185,7 +197,10 @@ class AppEnvironmentAutoStackUpgradeSettingsInput implements ModelInterface, Arr
     protected static $setters = [
         'enabled' => 'setEnabled',
         'upgrade_settings' => 'setUpgradeSettings',
-        'time_window' => 'setTimeWindow'
+        'time_window' => 'setTimeWindow',
+        'rollout' => 'setRollout',
+        'max_deferral_days' => 'setMaxDeferralDays',
+        'rebuild' => 'setRebuild'
     ];
 
     /**
@@ -196,7 +211,10 @@ class AppEnvironmentAutoStackUpgradeSettingsInput implements ModelInterface, Arr
     protected static $getters = [
         'enabled' => 'getEnabled',
         'upgrade_settings' => 'getUpgradeSettings',
-        'time_window' => 'getTimeWindow'
+        'time_window' => 'getTimeWindow',
+        'rollout' => 'getRollout',
+        'max_deferral_days' => 'getMaxDeferralDays',
+        'rebuild' => 'getRebuild'
     ];
 
     /**
@@ -259,6 +277,9 @@ class AppEnvironmentAutoStackUpgradeSettingsInput implements ModelInterface, Arr
         $this->setIfExists('enabled', $data ?? [], null);
         $this->setIfExists('upgrade_settings', $data ?? [], null);
         $this->setIfExists('time_window', $data ?? [], null);
+        $this->setIfExists('rollout', $data ?? [], null);
+        $this->setIfExists('max_deferral_days', $data ?? [], null);
+        $this->setIfExists('rebuild', $data ?? [], null);
     }
 
     /**
@@ -291,6 +312,14 @@ class AppEnvironmentAutoStackUpgradeSettingsInput implements ModelInterface, Arr
         if ($this->container['enabled'] === null) {
             $invalidProperties[] = "'enabled' can't be null";
         }
+        if (!is_null($this->container['max_deferral_days']) && ($this->container['max_deferral_days'] > 30)) {
+            $invalidProperties[] = "invalid value for 'max_deferral_days', must be smaller than or equal to 30.";
+        }
+
+        if (!is_null($this->container['max_deferral_days']) && ($this->container['max_deferral_days'] < 1)) {
+            $invalidProperties[] = "invalid value for 'max_deferral_days', must be bigger than or equal to 1.";
+        }
+
         return $invalidProperties;
     }
 
@@ -383,6 +412,95 @@ class AppEnvironmentAutoStackUpgradeSettingsInput implements ModelInterface, Arr
             throw new \InvalidArgumentException('non-nullable time_window cannot be null');
         }
         $this->container['time_window'] = $time_window;
+
+        return $this;
+    }
+
+    /**
+     * Gets rollout
+     *
+     * @return \Wodby\Api\Model\AppStackAutoUpgradeRollout|null
+     */
+    public function getRollout()
+    {
+        return $this->container['rollout'];
+    }
+
+    /**
+     * Sets rollout
+     *
+     * @param \Wodby\Api\Model\AppStackAutoUpgradeRollout|null $rollout rollout
+     *
+     * @return self
+     */
+    public function setRollout($rollout)
+    {
+        if (is_null($rollout)) {
+            throw new \InvalidArgumentException('non-nullable rollout cannot be null');
+        }
+        $this->container['rollout'] = $rollout;
+
+        return $this;
+    }
+
+    /**
+     * Gets max_deferral_days
+     *
+     * @return int|null
+     */
+    public function getMaxDeferralDays()
+    {
+        return $this->container['max_deferral_days'];
+    }
+
+    /**
+     * Sets max_deferral_days
+     *
+     * @param int|null $max_deferral_days Omitted keeps the current value, 7 by default.
+     *
+     * @return self
+     */
+    public function setMaxDeferralDays($max_deferral_days)
+    {
+        if (is_null($max_deferral_days)) {
+            throw new \InvalidArgumentException('non-nullable max_deferral_days cannot be null');
+        }
+
+        if (($max_deferral_days > 30)) {
+            throw new \InvalidArgumentException('invalid value for $max_deferral_days when calling AppEnvironmentAutoStackUpgradeSettingsInput., must be smaller than or equal to 30.');
+        }
+        if (($max_deferral_days < 1)) {
+            throw new \InvalidArgumentException('invalid value for $max_deferral_days when calling AppEnvironmentAutoStackUpgradeSettingsInput., must be bigger than or equal to 1.');
+        }
+
+        $this->container['max_deferral_days'] = $max_deferral_days;
+
+        return $this;
+    }
+
+    /**
+     * Gets rebuild
+     *
+     * @return bool|null
+     */
+    public function getRebuild()
+    {
+        return $this->container['rebuild'];
+    }
+
+    /**
+     * Sets rebuild
+     *
+     * @param bool|null $rebuild Omitted keeps the current choice, true by default.
+     *
+     * @return self
+     */
+    public function setRebuild($rebuild)
+    {
+        if (is_null($rebuild)) {
+            throw new \InvalidArgumentException('non-nullable rebuild cannot be null');
+        }
+        $this->container['rebuild'] = $rebuild;
 
         return $this;
     }

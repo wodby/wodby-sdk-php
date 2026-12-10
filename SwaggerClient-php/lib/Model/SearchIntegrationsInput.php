@@ -281,6 +281,7 @@ class SearchIntegrationsInput implements ModelInterface, ArrayAccess, \JsonSeria
     public const TYPES_SMTP = 'SMTP';
     public const TYPES_APPLICATION_ACCESS = 'APPLICATION_ACCESS';
     public const TYPES_VPN = 'VPN';
+    public const TYPES_SECRET_STORE = 'SECRET_STORE';
     public const STATUSES_OK = 'OK';
     public const STATUSES_CREATING = 'CREATING';
     public const STATUSES_DELETING = 'DELETING';
@@ -317,6 +318,7 @@ class SearchIntegrationsInput implements ModelInterface, ArrayAccess, \JsonSeria
             self::TYPES_SMTP,
             self::TYPES_APPLICATION_ACCESS,
             self::TYPES_VPN,
+            self::TYPES_SECRET_STORE,
         ];
     }
 

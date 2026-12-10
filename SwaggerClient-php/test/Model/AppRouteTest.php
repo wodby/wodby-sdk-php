@@ -197,6 +197,15 @@ class AppRouteTest extends TestCase
     }
 
     /**
+     * Test attribute "uptime_check"
+     */
+    public function testPropertyUptimeCheck()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "disabled"
      */
     public function testPropertyDisabled()
