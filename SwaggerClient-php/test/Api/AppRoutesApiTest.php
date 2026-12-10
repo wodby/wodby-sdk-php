@@ -132,6 +132,18 @@ class AppRoutesApiTest extends TestCase
     }
 
     /**
+     * Test case for getUptimeCheck
+     *
+     * Get an uptime check.
+     *
+     */
+    public function testGetUptimeCheck()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for listAppEnvironmentRouteSettings
      *
      * List app environment default route settings.

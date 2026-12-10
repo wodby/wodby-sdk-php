@@ -505,6 +505,8 @@ docs/Model/UpdateStackTokenInput.md
 docs/Model/UpdateTitleRequest.md
 docs/Model/UpgradeIntegrationProviderRevisionInput.md
 docs/Model/UptimeCheck.md
+docs/Model/UptimeCheckDetail.md
+docs/Model/UptimeCheckIncident.md
 docs/Model/UptimeCheckOverview.md
 docs/Model/User.md
 docs/Model/ValidateAppAccessHostnameInput.md
@@ -1027,6 +1029,8 @@ lib/Model/UpdateStackTokenInput.php
 lib/Model/UpdateTitleRequest.php
 lib/Model/UpgradeIntegrationProviderRevisionInput.php
 lib/Model/UptimeCheck.php
+lib/Model/UptimeCheckDetail.php
+lib/Model/UptimeCheckIncident.php
 lib/Model/UptimeCheckOverview.php
 lib/Model/User.php
 lib/Model/ValidateAppAccessHostnameInput.php
@@ -1545,6 +1549,8 @@ test/Model/UpdateStackServiceTokenInputTest.php
 test/Model/UpdateStackTokenInputTest.php
 test/Model/UpdateTitleRequestTest.php
 test/Model/UpgradeIntegrationProviderRevisionInputTest.php
+test/Model/UptimeCheckDetailTest.php
+test/Model/UptimeCheckIncidentTest.php
 test/Model/UptimeCheckOverviewTest.php
 test/Model/UptimeCheckTest.php
 test/Model/UserTest.php

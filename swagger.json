@@ -15572,6 +15572,39 @@
         }
       }
     },
+    "/uptime-checks/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "get": {
+        "tags": [
+          "app-routes"
+        ],
+        "summary": "Get an uptime check",
+        "description": "Returns one uptime check of a custom domain with its outages of the last 30 days, newest first. Like the list, it needs organization-wide view access, and the check's app environment must be one the caller can view. Change its settings through the update endpoint of its route.",
+        "operationId": "getUptimeCheck",
+        "responses": {
+          "200": {
+            "description": "Uptime check",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UptimeCheckDetail"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
     "/app-routes/{id}/uptime-check": {
       "parameters": [
         {
@@ -24257,6 +24290,81 @@
             }
           }
         ]
+      },
+      "UptimeCheckDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/UptimeCheck"
+          },
+          {
+            "type": "object",
+            "required": [
+              "incidents"
+            ],
+            "properties": {
+              "incidents": {
+                "type": "array",
+                "description": "The outages that started or continued in the last 30 days, newest first.",
+                "items": {
+                  "$ref": "#/components/schemas/UptimeCheckIncident"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "UptimeCheckIncident": {
+        "type": "object",
+        "required": [
+          "id",
+          "startedAt",
+          "resolvedAt",
+          "pausedAt",
+          "errorKind",
+          "statusCode",
+          "downTaskId",
+          "recoveredTaskId"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "resolvedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When the domain answered again. Null while the outage goes on."
+          },
+          "pausedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Since when the domain is checked once an hour, because the outage has lasted 7 days."
+          },
+          "errorKind": {
+            "type": "string",
+            "description": "Why the check failed when the outage started, such as dns, connect, tls, timeout, server_error or unexpected_status."
+          },
+          "statusCode": {
+            "type": "integer",
+            "nullable": true,
+            "description": "The HTTP status the domain answered with when the outage started, if it answered."
+          },
+          "downTaskId": {
+            "type": "integer",
+            "nullable": true,
+            "description": "The automatic task recorded when the outage started. Its log shows why the check failed."
+          },
+          "recoveredTaskId": {
+            "type": "integer",
+            "nullable": true,
+            "description": "The automatic task recorded when the domain came back. Null while the outage goes on."
+          }
+        }
       },
       "AppRoute": {
         "type": "object",

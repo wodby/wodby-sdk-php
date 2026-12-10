@@ -9,6 +9,7 @@ All URIs are relative to /v1, except if the operation defines another base path.
 | [**deleteAppRoute()**](AppRoutesApi.md#deleteAppRoute) | **DELETE** /app-routes/{id} | Delete app route |
 | [**deleteAppRouteSetting()**](AppRoutesApi.md#deleteAppRouteSetting) | **DELETE** /app-routes/{id}/settings/{name} | Delete app route setting |
 | [**getAppRoute()**](AppRoutesApi.md#getAppRoute) | **GET** /app-routes/{id} | Get app route |
+| [**getUptimeCheck()**](AppRoutesApi.md#getUptimeCheck) | **GET** /uptime-checks/{id} | Get an uptime check |
 | [**listAppEnvironmentRouteSettings()**](AppRoutesApi.md#listAppEnvironmentRouteSettings) | **GET** /app-environments/route-settings/{id} | List app environment default route settings |
 | [**listAppRouteSettings()**](AppRoutesApi.md#listAppRouteSettings) | **GET** /app-routes/{id}/settings | List app route settings |
 | [**listAppRoutes()**](AppRoutesApi.md#listAppRoutes) | **GET** /app-routes | List app routes |
@@ -320,6 +321,68 @@ try {
 ### Return type
 
 [**\Wodby\Api\Model\AppRoute**](../Model/AppRoute.md)
+
+### Authorization
+
+[apiKeyHeader](../../README.md#apiKeyHeader)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`, `application/problem+json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getUptimeCheck()`
+
+```php
+getUptimeCheck($id): \Wodby\Api\Model\UptimeCheckDetail
+```
+
+Get an uptime check
+
+Returns one uptime check of a custom domain with its outages of the last 30 days, newest first. Like the list, it needs organization-wide view access, and the check's app environment must be one the caller can view. Change its settings through the update endpoint of its route.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: apiKeyHeader
+$config = Wodby\Api\Configuration::getDefaultConfiguration()->setApiKey('X-API-KEY', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = Wodby\Api\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-KEY', 'Bearer');
+
+
+$apiInstance = new Wodby\Api\Api\AppRoutesApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 56; // int
+
+try {
+    $result = $apiInstance->getUptimeCheck($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AppRoutesApi->getUptimeCheck: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **int**|  | |
+
+### Return type
+
+[**\Wodby\Api\Model\UptimeCheckDetail**](../Model/UptimeCheckDetail.md)
 
 ### Authorization
 
