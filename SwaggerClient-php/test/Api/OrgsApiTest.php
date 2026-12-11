@@ -72,12 +72,48 @@ class OrgsApiTest extends TestCase
     }
 
     /**
+     * Test case for createAlertDestination
+     *
+     * Create alert destination.
+     *
+     */
+    public function testCreateAlertDestination()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for deleteAlertDestination
+     *
+     * Delete alert destination.
+     *
+     */
+    public function testDeleteAlertDestination()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for exportOrgUsageCSV
      *
      * Export org usage by project as CSV.
      *
      */
     public function testExportOrgUsageCSV()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for getAlertRecipients
+     *
+     * Get alert recipients.
+     *
+     */
+    public function testGetAlertRecipients()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
@@ -120,6 +156,18 @@ class OrgsApiTest extends TestCase
     }
 
     /**
+     * Test case for listAlertDestinations
+     *
+     * List alert destinations.
+     *
+     */
+    public function testListAlertDestinations()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for listOrgUsagePeriods
      *
      * List org usage periods.
@@ -150,6 +198,30 @@ class OrgsApiTest extends TestCase
      *
      */
     public function testPreflightAppServiceCapacity()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for resendAlertDestinationConfirmation
+     *
+     * Resend alert destination confirmation.
+     *
+     */
+    public function testResendAlertDestinationConfirmation()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for setAlertRecipients
+     *
+     * Set alert recipients.
+     *
+     */
+    public function testSetAlertRecipients()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

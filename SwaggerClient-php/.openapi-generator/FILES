@@ -47,6 +47,10 @@ docs/Model/AgentChatDetail.md
 docs/Model/AgentChatMessage.md
 docs/Model/AgentChatMessageRequest.md
 docs/Model/AgentChatToolTarget.md
+docs/Model/AlertDestination.md
+docs/Model/AlertDestinationInput.md
+docs/Model/AlertRecipients.md
+docs/Model/AlertRecipientsInput.md
 docs/Model/App.md
 docs/Model/AppAccess.md
 docs/Model/AppAccessCleanup.md
@@ -570,6 +574,10 @@ lib/Model/AgentChatDetail.php
 lib/Model/AgentChatMessage.php
 lib/Model/AgentChatMessageRequest.php
 lib/Model/AgentChatToolTarget.php
+lib/Model/AlertDestination.php
+lib/Model/AlertDestinationInput.php
+lib/Model/AlertRecipients.php
+lib/Model/AlertRecipientsInput.php
 lib/Model/App.php
 lib/Model/AppAccess.php
 lib/Model/AppAccessCleanup.php
@@ -1092,6 +1100,10 @@ test/Model/AgentChatMessageRequestTest.php
 test/Model/AgentChatMessageTest.php
 test/Model/AgentChatTest.php
 test/Model/AgentChatToolTargetTest.php
+test/Model/AlertDestinationInputTest.php
+test/Model/AlertDestinationTest.php
+test/Model/AlertRecipientsInputTest.php
+test/Model/AlertRecipientsTest.php
 test/Model/AppAccessCleanupTest.php
 test/Model/AppAccessEndpointInputTest.php
 test/Model/AppAccessEndpointTest.php

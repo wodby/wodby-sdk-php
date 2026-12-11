@@ -11506,6 +11506,245 @@
         }
       }
     },
+    "/alert-destinations": {
+      "get": {
+        "tags": [
+          "orgs"
+        ],
+        "summary": "List alert destinations",
+        "description": "Returns the members and email addresses the organization can send alerts to, oldest first. Needs organization-wide view access.",
+        "operationId": "listAlertDestinations",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OrgId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Alert destinations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AlertDestination"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "orgs"
+        ],
+        "summary": "Create alert destination",
+        "description": "Adds a member or an email address to the organization's alert destinations, up to 20. An email address receives a confirmation email and gets no alert until its owner confirms it. Organization owners and admins only.",
+        "operationId": "createAlertDestination",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlertDestinationInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created destination",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlertDestination"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/alert-destinations/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "delete": {
+        "tags": [
+          "orgs"
+        ],
+        "summary": "Delete alert destination",
+        "description": "Removes a destination from the organization and from every recipients list. A list left empty falls back to the wider one. Organization owners and admins only.",
+        "operationId": "deleteAlertDestination",
+        "responses": {
+          "200": {
+            "description": "Deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/alert-destinations/{id}/actions/resend-confirmation": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "post": {
+        "tags": [
+          "orgs"
+        ],
+        "summary": "Resend alert destination confirmation",
+        "description": "Sends an email destination a new confirmation link, at most once every 5 minutes, also after its owner stopped alerts. Organization owners and admins only.",
+        "operationId": "resendAlertDestinationConfirmation",
+        "responses": {
+          "200": {
+            "description": "Destination",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlertDestination"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/alert-recipients": {
+      "get": {
+        "tags": [
+          "orgs"
+        ],
+        "summary": "Get alert recipients",
+        "description": "Returns who receives a notification in a scope, its own list, else the organization's, else the organization's owners and admins. Needs organization-wide view access, and view access to a domain's environment.",
+        "operationId": "getAlertRecipients",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/OrgId"
+          },
+          {
+            "name": "notification",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "UPTIME_CHECK"
+              ]
+            }
+          },
+          {
+            "name": "scope",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ORG",
+                "UPTIME_CHECK"
+              ]
+            }
+          },
+          {
+            "name": "scopeId",
+            "in": "query",
+            "required": false,
+            "description": "The uptime check's ID for scope UPTIME_CHECK.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Recipients",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlertRecipients"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "orgs"
+        ],
+        "summary": "Set alert recipients",
+        "description": "Sets who receives a notification in a scope. An empty list removes the scope's own list, so the wider one applies again. The organization's list needs an owner or admin; a domain's list needs permission to change its environment.",
+        "operationId": "setAlertRecipients",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AlertRecipientsInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Recipients",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlertRecipients"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          },
+          "4XX": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
     "/catalog/infra-stacks": {
       "get": {
         "tags": [
@@ -32318,6 +32557,160 @@
               "type": "string"
             },
             "description": "Node names from GET /cluster-k3s-nodes/{id}. Empty for the default nodes."
+          }
+        }
+      },
+      "AlertDestination": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "name",
+          "userId",
+          "email",
+          "active",
+          "confirmedAt",
+          "unsubscribedAt",
+          "confirmationSentAt",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "MEMBER",
+              "EMAIL"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "The member's name, or an optional label for an email address."
+          },
+          "userId": {
+            "type": "integer",
+            "nullable": true,
+            "description": "The member, for a MEMBER destination."
+          },
+          "email": {
+            "type": "string",
+            "nullable": true,
+            "description": "Where alerts go, the member's primary email address or the email destination's address."
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Whether alerts are sent to it, always for a member, and for an email address once confirmed and until it unsubscribes."
+          },
+          "confirmedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "unsubscribedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "confirmationSentAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When the last confirmation email was sent. Another can be sent 5 minutes later."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "AlertDestinationInput": {
+        "type": "object",
+        "required": [
+          "orgId",
+          "kind"
+        ],
+        "properties": {
+          "orgId": {
+            "type": "integer"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "MEMBER",
+              "EMAIL"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "A label for an email address. A member destination uses the member's name when it is empty."
+          },
+          "userId": {
+            "type": "integer",
+            "description": "The member, for kind MEMBER."
+          },
+          "email": {
+            "type": "string",
+            "description": "The address, for kind EMAIL. It receives a confirmation email."
+          }
+        }
+      },
+      "AlertRecipients": {
+        "type": "object",
+        "required": [
+          "inherited",
+          "destinations"
+        ],
+        "properties": {
+          "inherited": {
+            "type": "boolean",
+            "description": "Whether the scope has no list of its own. Then the organization's list applies, and without one the organization's owners and admins."
+          },
+          "destinations": {
+            "type": "array",
+            "description": "The destinations that receive the notification. Empty when the owners and admins receive it.",
+            "items": {
+              "$ref": "#/components/schemas/AlertDestination"
+            }
+          }
+        }
+      },
+      "AlertRecipientsInput": {
+        "type": "object",
+        "required": [
+          "orgId",
+          "notification",
+          "scope",
+          "destinationIds"
+        ],
+        "properties": {
+          "orgId": {
+            "type": "integer"
+          },
+          "notification": {
+            "type": "string",
+            "enum": [
+              "UPTIME_CHECK"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "ORG",
+              "UPTIME_CHECK"
+            ]
+          },
+          "scopeId": {
+            "type": "integer",
+            "description": "The uptime check's ID for scope UPTIME_CHECK."
+          },
+          "destinationIds": {
+            "type": "array",
+            "description": "The destinations that receive the notification. An empty list removes the scope's own list.",
+            "items": {
+              "type": "integer"
+            }
           }
         }
       },
